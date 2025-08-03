@@ -1,0 +1,56 @@
+def calculate(a, b, operator):
+    if operator == '+':
+        return a + b
+    elif operator == '-':
+        return a - b
+    elif operator == '*':
+        return a * b
+    elif operator == '/':
+        if b == 0:
+            return "Error: Division by zero"
+        return a / b
+    else:
+        return "Invalid operator"
+
+def main():
+    print("Simple Calculator")
+    
+    while True:
+        print("\nChoose an operation:")
+        print("1. Addition (+)")
+        print("2. Subtraction (-)")
+        print("3. Multiplication (*)")
+        print("4. Division (/)")
+        print("5. Exit")
+        
+        choice = input("Enter your choice (1-5): ")
+
+        if choice == '5':
+            print("Exiting calculator. Goodbye!")
+            break
+
+        first_input = input("Enter the first number: ")
+        second_input = input("Enter the second number: ")
+
+        if not (first_input.replace('.', '', 1).isdigit() and second_input.replace('.', '', 1).isdigit()):
+            print("Invalid number input. Please enter valid numeric values.")
+            continue
+
+        num1 = float(first_input)
+        num2 = float(second_input)
+
+        if choice == '1':
+            result = calculate(num1, num2, '+')
+        elif choice == '2':
+            result = calculate(num1, num2, '-')
+        elif choice == '3':
+            result = calculate(num1, num2, '*')
+        elif choice == '4':
+            result = calculate(num1, num2, '/')
+        else:
+            result = "Invalid choice"
+
+        print("Result:", result)
+
+if __name__ == "__main__":
+    main()
